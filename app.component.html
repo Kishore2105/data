@@ -1,0 +1,37 @@
+<div class="app-container">
+  <!-- Navigation Bar -->
+  <nav class="navbar" *ngIf="showNavigation && currentUser">
+    <div class="nav-content">
+      <div class="nav-brand">
+        <h1>TaskFlow Pro</h1>
+      </div>
+      
+      <div class="nav-links">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+          Dashboard
+        </a>
+        <a routerLink="/tasks" routerLinkActive="active" class="nav-link">
+          Tasks
+        </a>
+      </div>
+
+      <div class="nav-user">
+        <div class="user-info">
+          <div class="user-avatar">
+            {{ currentUser?.firstName?.charAt(0) }}{{ currentUser?.lastName?.charAt(0) }}
+          </div>
+          <div class="user-details">
+            <span class="user-name">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</span>
+            <span class="user-role">{{ currentUser?.role | titlecase }}</span>
+          </div>
+        </div>
+        <button class="btn btn-outline" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content" [class.with-nav]="showNavigation && currentUser">
+    <router-outlet></router-outlet>
+  </main>
+</div>
